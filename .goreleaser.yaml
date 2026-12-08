@@ -1,0 +1,63 @@
+version: 2
+
+before:
+  hooks:
+    - go mod tidy
+    # Fail the release if entries.json is missing an entry for this version.
+    - "bash -c 'grep -qF {{ .Tag }} internal/changelog/entries.json || { echo Missing changelog entry for {{ .Tag }} in internal/changelog/entries.json; exit 1; }'"
+
+builds:
+  - binary: dave
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - darwin
+      - linux
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+
+checksum:
+  name_template: "checksums.txt"
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^ci:"
+      - Merge pull request
+      - Merge branch
+
+brews:
+  - name: dave
+    repository:
+      owner: kry-oss
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    directory: Formula
+    homepage: "https://github.com/kry-oss/dave-cli2"
+    description: "DAVE deployment CLI"
+    license: "MIT"
+    install: |
+      bin.install "dave"
+    caveats: |
+      If you previously had the Python-based dave CLI installed via pip3,
+      you may need to remove it to avoid conflicts:
+
+        pip3 uninstall dave
+
+      If you still see the old binary, also remove it manually:
+
+        rm $(which dave)
+
+      Then re-link this installation:
+
+        brew link --overwrite dave

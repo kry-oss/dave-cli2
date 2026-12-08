@@ -1,0 +1,66 @@
+[
+  {
+    "version": "v0.4.0",
+    "date": "2026-12-08",
+    "changes": [
+      "dave now installs from the kry-oss tap: brew install kry-oss/tap/dave",
+      "Update checks look at the kry-oss/dave-cli2 releases"
+    ]
+  },
+  {
+    "version": "v0.3.0",
+    "date": "2026-11-02",
+    "changes": [
+      "New [Y] My mappings tab — lists the deployment mappings you last changed across all environments, with a checkbox to include the release branch",
+      "In My mappings, enter edits a mapping and r sets it back to release in one step; both offer to deploy",
+      "New CLI command dave mappings mine — same list for scripts, with --ignore-branches (default: release) and --user"
+    ]
+  },
+  {
+    "version": "v0.2.6",
+    "date": "2026-09-01",
+    "changes": [
+      "Fix admin actions being locked for everyone after the GitHub team providing the admin role was renamed to \"platform & shared services\""
+    ]
+  },
+  {
+    "version": "v0.2.5",
+    "date": "2026-06-24",
+    "changes": [
+      "Fix projects get not showing zero-value created/updated timestamps",
+      "Fix deployment mappings edit modal locking for admins after entering a project (hasAdminRole was reset when the mappings model was reconstructed)"
+    ]
+  },
+  {
+    "version": "v0.2.4",
+    "date": "2026-04-29",
+    "changes": [
+      "Fixed a bug that caused errors when updating and deleting environment attributes"
+    ]
+  },
+  {
+    "version": "v0.2.3",
+    "date": "2026-04-20",
+    "changes": [
+      "Fix dave auth login — command no longer exits immediately; correctly waits for browser authorization"
+    ]
+  },
+  {
+    "version": "v0.2.2",
+    "date": "2026-03-31",
+    "changes": [
+      "CLI mode — pass any argument to use dave as a traditional CLI (dave projects list, dave deployments wait, etc.)",
+      "dave deployments wait — polls until terminal state, great for CI pipelines and AI agents",
+      "JSON output on every CLI command with --json / -j",
+      "Implicit login — CLI prompts for OAuth device flow if session is missing",
+      "Update banner on CLI exit if a newer version is available"
+    ]
+  },
+  {
+    "version": "v0.1.0",
+    "date": "2025-01-01",
+    "changes": [
+      "Initial release"
+    ]
+  }
+]

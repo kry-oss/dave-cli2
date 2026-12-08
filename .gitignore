@@ -1,0 +1,13 @@
+# IDE
+.idea/
+.vscode/
+
+# Build output
+dave
+*.exe
+
+# macOS
+.DS_Store
+
+# Local tool settings
+.claude/
